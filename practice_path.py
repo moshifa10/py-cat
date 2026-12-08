@@ -129,6 +129,38 @@ def act_3_Existence(*paths: str):
 
 
 
+'''
+Activity 4: File Extension Explorer
+Create a script that receives a directory and identifies all files inside it.
+
+For every file, display:
+report.pdf       -> .pdf
+photo.jpg        -> .jpg
+notes.txt        -> .txt
+main.py          -> .py
+
+
+Also calculate how many files have each extension.
+
+
+
+'''
+
+
+
+def act_4_ext_explorer(path: str):
+
+    all_files = [file for file in Path(path).iterdir() if file.is_file()]
+
+    for file in all_files:
+        print(f"{file}\t -> {file.suffix}")
+    
+
+
+
+
+
+
 
 
 
@@ -140,9 +172,10 @@ def act_3_Existence(*paths: str):
 
 
 if __name__ == "__main__":
+
     # act1("hello.txt")
     # act2_create_dirs("my_workspace", "my_workspace/documents/reports", "my_workspace/documents/invoices", "my_workspace/images", "my_workspace/videos", "my_workspace/projects", "my_workspace/projects/python", "my_workspace/projects/java" )
 
 
-    act_3_Existence("D:/wtc/data-engineering-project-2024", "my_workspace/documents", "my_workspace/projects/java", "D:/my_projects/py-tree/njabs.txt")
-
+    # act_3_Existence("D:/wtc/data-engineering-project-2024", "my_workspace/documents", "my_workspace/projects/java", "D:/my_projects/py-tree/njabs.txt")
+    act_4_ext_explorer(".")
