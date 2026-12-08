@@ -179,15 +179,60 @@ Display the hierarchy from the file up to the filesystem root.
 
 def act_5_parent_explorer(path: str) -> None:
 
-    p = Path(path)
-    p = p.resolve()
-
+    p = Path(path).resolve()
     print(p.name if p.is_file() else p.absolute())
-
     roots = list(p.parents)
-
     for pth in roots:
-        print(pth)
+        name = pth.name
+        print(name if name else pth)
+
+'''
+
+Level 2 — Intermediate: Working with directories
+Focus: directory traversal, filtering, searching and filesystem manipulation.
+Activities 6–10
+Activity 6: File Finder
+Build a small file-search utility.
+
+Requirements:
+- Accept a directory.
+- Accept a filename or extension.
+- Search for matching files.
+- Display all matches.
+- Display the number of matches.
+Example:
+Search directory: ./my_workspace
+Search extension: .py
+
+Found:
+main.py
+utils.py
+tests/test_main.py
+
+Total: 3 files
+'''
+
+def act_6_file_finder(path: str, ext: str) -> None:
+    p = Path(path).resolve()
+
+    allfiles_ext = []
+    all_folders: list[Path] = [p]
+
+    while len(all_folders) > 0:
+        current_folder = all_folders[0]
+
+        py_files = sorted(current_folder.glob(f"*{ext}"))
+        allfiles_ext.extend(py_files)
+
+        for f in current_folder.iterdir():
+            if f.is_dir() and f.name != ".git":
+                all_folders.append(f)
+
+        all_folders.pop(0)
+
+    for file in allfiles_ext:
+        print(file.name)
+
 
 
 if __name__ == "__main__":
@@ -198,4 +243,7 @@ if __name__ == "__main__":
 
     # act_3_Existence("D:/wtc/data-engineering-project-2024", "my_workspace/documents", "my_workspace/projects/java", "D:/my_projects/py-tree/njabs.txt")
     # act_4_ext_explorer(".")
-    act_5_parent_explorer("./practice_path.py")
+    # act_5_parent_explorer("./practice_path.py")
+    act_6_file_finder(".", ".py")
+
+
