@@ -108,6 +108,7 @@ Test with both existing and nonexistent paths.
 
 def act_3_Existence(*paths: str):
 
+ 
     for idx, args in enumerate(paths, start=1):
 
         p = Path(args)
