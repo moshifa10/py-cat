@@ -17,7 +17,6 @@ For a given path, display:
 - Parent directory.
 - Whether the path exists.
 - Whether it's a file or directory.
-Tools: Path(), .resolve(), .name, .suffix, .stem, .parent, .exists(), .is_file(), .is_dir().
 
 
 '''
@@ -27,12 +26,7 @@ def act1(path: str):
 
     p = Path(path)
 
-    z = p.resolve()
-    print(z)
-    print(z.exists())
-    print(p)
-
-    print(Path("my_projects/py-cat").exists())
+    p = p.resolve()
 
     print(f"Original Path -> {p}")
 
@@ -64,5 +58,48 @@ def act1(path: str):
 
 
 
+''''
 
-act1("py-tree/njabs.txt")
+Activity 2: Path Builder
+Create a directory structure using path objects.
+
+Your target structure:
+my_workspace/
+├── documents/
+│   ├── reports/
+│   └── invoices/
+├── images/
+├── videos/
+└── projects/
+    ├── python/
+    └── java/
+
+
+Requirements:
+- Construct the paths using Path.
+- Display the paths you constructed.
+- Make sure you understand how path joining works.
+- Don't manually concatenate path strings.
+'''
+
+
+def create_dirs(*paths: str):
+
+    for args in paths:
+        path = Path(args)
+
+        path.mkdir(parents=True, exist_ok=True)
+        path.touch(exist_ok=True)
+
+
+
+
+        
+
+
+
+
+
+if __name__ == "__main__":
+    # act1("hello.txt")
+    create_dirs("my_workspace", "my_workspace/documents/reports", "my_workspace/documents/invoices", "my_workspace/images", "my_workspace/videos", "my_workspace/projects", "my_workspace/projects/python", "my_workspace/projects/java" )
