@@ -156,20 +156,38 @@ def act_4_ext_explorer(path: str):
         print(f"{file}\t -> {file.suffix}")
     
 
+'''
+Activity 5: Parent Directory Explorer
+Create a script that displays the hierarchy of a given path.
 
- 
-
-
-
-
-
-
+For example:
+D:\\projects\\pycat\\tests\\test_main.py
 
 
+Expected information:
+test_main.py
+tests
+pycat
+projects
+D:\\
 
 
+Display the hierarchy from the file up to the filesystem root.
+
+'''
 
 
+def act_5_parent_explorer(path: str) -> None:
+
+    p = Path(path)
+    p = p.resolve()
+
+    print(p.name if p.is_file() else p.absolute())
+
+    roots = list(p.parents)
+
+    for pth in roots:
+        print(pth)
 
 
 if __name__ == "__main__":
@@ -179,4 +197,5 @@ if __name__ == "__main__":
 
 
     # act_3_Existence("D:/wtc/data-engineering-project-2024", "my_workspace/documents", "my_workspace/projects/java", "D:/my_projects/py-tree/njabs.txt")
-    act_4_ext_explorer(".")
+    # act_4_ext_explorer(".")
+    act_5_parent_explorer("./practice_path.py")
