@@ -83,7 +83,7 @@ Requirements:
 '''
 
 
-def create_dirs(*paths: str):
+def act2_create_dirs(*paths: str):
 
     for args in paths:
         path = Path(args)
@@ -93,8 +93,46 @@ def create_dirs(*paths: str):
 
 
 
+'''
 
-        
+Activity 3: Directory Existence Checker
+Create a script that checks whether a collection of paths exists.
+
+For each path, report:
+- Exists or doesn't exist.
+- Is a directory or isn't.
+- Is a file or isn't.
+Test with both existing and nonexistent paths.
+
+'''
+
+def act_3_Existence(*paths: str):
+
+    for idx, args in enumerate(paths, start=1):
+
+        p = Path(args)
+        print(f"Path {idx}: {p}")
+        p = p.resolve()
+
+        existing = f"This path exists : {p} " if p.exists() else f"This path doesn't exist {p}"
+        print(existing)
+
+        if p.is_dir():
+            print("This path is a dir")
+
+        # I can just say else cause if its not dir its a file then
+        if p.is_file():
+            print("This path is a file")
+
+        print("\n\n")
+
+
+
+
+
+
+
+
 
 
 
@@ -102,4 +140,8 @@ def create_dirs(*paths: str):
 
 if __name__ == "__main__":
     # act1("hello.txt")
-    create_dirs("my_workspace", "my_workspace/documents/reports", "my_workspace/documents/invoices", "my_workspace/images", "my_workspace/videos", "my_workspace/projects", "my_workspace/projects/python", "my_workspace/projects/java" )
+    # act2_create_dirs("my_workspace", "my_workspace/documents/reports", "my_workspace/documents/invoices", "my_workspace/images", "my_workspace/videos", "my_workspace/projects", "my_workspace/projects/python", "my_workspace/projects/java" )
+
+
+    act_3_Existence("D:/wtc/data-engineering-project-2024", "my_workspace/documents", "my_workspace/projects/java", "D:/my_projects/py-tree/njabs.txt")
+
