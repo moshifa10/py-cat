@@ -234,6 +234,133 @@ def act_6_file_finder(path: str, ext: str) -> None:
         print(file.name)
 
 
+'''
+
+Activity 7: Directory Size Explorer
+Create a script that calculates the total size of files inside a directory.
+
+Requirements:
+- Display each file's size.
+- Display the total size.
+- Convert bytes into KB and MB.
+- Allow the user to choose whether to include subdirectories.
+Example:
+main.py       2.4 KB
+notes.txt     1.2 KB
+image.png     450 KB
+
+Total size:   453.6 KB
+'''
+
+
+def act_7_size_explorer(path: str) -> None:
+
+
+    all_files: list[Path] = list(file for file in Path(path).rglob("*") if ".git" not in file.parts and file.is_file())
+
+    for file in all_files:
+        print(f"{file.name}  {file.stat().st_size} KB")
+
+
+
+'''
+Activity 8: File Organizer
+Build a utility that organizes files according to their extensions.
+
+Given:
+Downloads/
+├── report.pdf
+├── image.jpg
+├── photo.png
+├── notes.txt
+├── project.py
+└── data.csv
+
+
+Organize into:
+Downloads/
+├── PDFs/
+│   └── report.pdf
+├── Images/
+│   ├── image.jpg
+│   └── photo.png
+├── Text/
+│   └── notes.txt
+├── Python/
+│   └── project.py
+└── CSV/
+    └── data.csv
+
+
+Requirements:
+- Create destination directories when necessary.
+- Move files to their appropriate locations.
+- Don't accidentally overwrite existing files.
+- Handle unknown extensions.
+'''
+
+def act_8_file_organizer(path: str, destination_folder: str) -> None:
+
+    p = Path().resolve()
+
+    extensions: dict[str, str] = {
+        # Code & Web
+        "py": "Python",
+        "js": "JavaScript",
+        "ts": "TypeScript",
+        "html": "HTML",
+        "css": "CSS",
+        "sql": "SQL",
+
+        # Data & Config
+        "csv": "CSV",
+        "json": "JSON",
+        "yaml": "YAML",
+        "yml": "YAML",
+        "xml": "XML",
+        "log": "Log File",
+
+        # Text & Documents
+        "txt": "Plain Text",
+        "md": "Markdown",
+        "pdf": "PDF",
+        "docx": "Word Document",
+        "xlsx": "Excel Spreadsheet",
+        "pptx": "PowerPoint",
+
+        # Media & Archives
+        "png": "Images",
+        "jpg": "Images",
+        "jpeg": "Images",
+        "mp3": "Audios",
+        "mp4": "Videos",
+        "zip": "ZIPs",
+    }
+
+
+    if not p.exists():
+        print("Path doesn't Exists Please enter correct Path")
+        return
+
+    all_files: list[Path] = list(file for file in Path(p).rglob("*") if ".git" not in file.parts and file.is_file())
+
+    path: Path  = Path(destination_folder).resolve()
+
+    for file in all_files:
+        folder_name = Path(extensions.get(file.suffix.replace(".", ""), "Unknown"))
+        target_path : Path = path / folder_name
+        target_path.mkdir(parents=True, exist_ok=True)
+        if file.is_file(): file.move_into(target_path)
+
+
+
+
+
+
+    
+
+    
+
 
 if __name__ == "__main__":
 
@@ -244,6 +371,8 @@ if __name__ == "__main__":
     # act_3_Existence("D:/wtc/data-engineering-project-2024", "my_workspace/documents", "my_workspace/projects/java", "D:/my_projects/py-tree/njabs.txt")
     # act_4_ext_explorer(".")
     # act_5_parent_explorer("./practice_path.py")
-    act_6_file_finder(".", ".py")
+    # act_6_file_finder(".", ".py")
+    # act_7_size_explorer(".")
+    act_8_file_organizer("my_workspace/documents/app.py", "structured")
 
 
