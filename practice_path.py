@@ -524,6 +524,29 @@ def act_12_metedata(path: str ) -> None:
         print(f"Readable: {os.access(file, os.R_OK)} \t\t\t\t writable {os.access(file, os.W_OK)}")
 
 
+'''
+
+Activity 13: Directory Synchronization Checker
+Imagine you have two directories:
+source/
+├── main.py
+├── config.json
+└── data.csv
+
+backup/
+├── main.py
+└── old.txt
+
+
+Build a tool that compares their contents.
+
+It should identify:
+- Files present in source but missing in backup.
+- Files present in backup but missing in source.
+- Files that exist in both.
+- Files with different sizes.
+Do not actually copy or delete anything. This is an analysis tool.
+'''
 
     
 
