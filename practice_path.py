@@ -352,7 +352,7 @@ def act_8_file_organizer(path: str, destination_folder: str) -> None:
         p.move_into(target_path)
         
     else:
-        all_files: list[Path] = list(file for file in Path(p).iterdir() if ".git" not in file.parts and file.is_file())
+        all_files: list[Path] = list(file for file in Path(p).rglob("*") if ".git" not in file.parts and file.is_file())
 
         
 
@@ -365,6 +365,57 @@ def act_8_file_organizer(path: str, destination_folder: str) -> None:
 
 
 
+'''
+
+Activity 9: Duplicate Filename Detector
+Create a script that searches a directory recursively for files sharing the same filename.
+
+For example:
+project/
+├── main.py
+├── backup/
+│   └── main.py
+└── old/
+    └── main.py
+
+
+Expected result:
+Duplicate filenames:
+
+main.py
+  project/main.py
+  project/backup/main.py
+  project/old/main.py
+
+
+Important: These files have the same name, but they aren't necessarily identical files.
+'''
+
+def act_9_dublicates_files(path: str):
+
+    p = Path(path).resolve()
+
+    all_files = [file for file in p.rglob("*") if ".git" not in file.parts and file.is_file()]
+
+    dublicates: dict[str, list[str]] = {}
+
+    
+    for file in all_files:
+        if file.name in dublicates:
+            dublicates[file.name].append(file)
+        else:
+            dublicates[file.name] = [file]
+    for name in dublicates:
+
+        if len(dublicates[name]) > 1:
+            print(f"\n\n {name}")
+
+            for file in dublicates[name]:
+                print(f"\t{file}")
+
+
+
+    
 
 
     
@@ -383,6 +434,7 @@ if __name__ == "__main__":
     # act_5_parent_explorer("./practice_path.py")
     # act_6_file_finder(".", ".py")
     # act_7_size_explorer(".")
-    act_8_file_organizer("my_workspace/documents", "structured")
+    # act_8_file_organizer("my_workspace/documents", "structured")
+    act_9_dublicates_files("act9_example/")
 
 
