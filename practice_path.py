@@ -417,7 +417,71 @@ def act_9_dublicates_files(path: str):
 
     
 
+'''
 
+Activity 10: Directory Statistics
+Build a directory analysis tool.
+
+For a given directory, calculate:
+- Total number of files.
+- Total number of directories.
+- Number of Python files.
+- Number of image files.
+- Number of PDF files.
+- Largest file.
+- Smallest file.
+Display the results in a nicely formatted report.
+'''
+
+def act_10_directory_stats(path: str):
+
+
+    p = Path(path).resolve()
+    all_files = [file for file in p.rglob("*") if ".git" not in file.parts and file.is_file()]
+    all_dir = [file for file in p.rglob("*") if ".git" not in  file.parts and file.is_dir()]
+
+    stats : dict[str , int]= {}
+
+    for file in all_files:
+        if  file.suffix in stats:
+            stats[file.suffix] += 1
+        else:
+            stats[file.suffix] = 1
+
+    s : dict[Path, int] = { file : file.stat().st_size for file in all_files }
+
+
+    print(f"Files Total: {len(all_files)}")
+    print(f"Folder Total: {len(all_dir)}")
+
+    for each in stats:
+        print(f"Total number of {each} is : {stats[each]}")
+
+    largest = 0
+    name = ""
+
+    for file in s:
+        if s[file] > largest:
+            largest = s[file]
+            name = file
+
+    print(f"Largest file {name} with {largest} KB")
+
+
+    smallest = 111111111111111111111110
+    name2 = ""
+
+    for file in s:
+        if s[file] < largest:
+            smallest = s[file]
+            name2 = file
+
+    print(f"Smallest file {name2} with {smallest} KB")
+
+
+    
+
+    
     
 
     
@@ -435,6 +499,7 @@ if __name__ == "__main__":
     # act_6_file_finder(".", ".py")
     # act_7_size_explorer(".")
     # act_8_file_organizer("my_workspace/documents", "structured")
-    act_9_dublicates_files("act9_example/")
+    # act_9_dublicates_files("act9_example/")
+    act_10_directory_stats(".")
 
 
