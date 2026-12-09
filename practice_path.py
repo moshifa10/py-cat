@@ -301,7 +301,8 @@ Requirements:
 
 def act_8_file_organizer(path: str, destination_folder: str) -> None:
 
-    p = Path().resolve()
+    p = Path(path).resolve()
+    print(p)
 
     extensions: dict[str, str] = {
         # Code & Web
@@ -342,15 +343,24 @@ def act_8_file_organizer(path: str, destination_folder: str) -> None:
         print("Path doesn't Exists Please enter correct Path")
         return
 
-    all_files: list[Path] = list(file for file in Path(p).rglob("*") if ".git" not in file.parts and file.is_file())
 
     path: Path  = Path(destination_folder).resolve()
-
-    for file in all_files:
-        folder_name = Path(extensions.get(file.suffix.replace(".", ""), "Unknown"))
+    if p.is_file():
+        folder_name = Path(extensions.get(p.suffix.replace(".", ""), "Unknown"))
         target_path : Path = path / folder_name
         target_path.mkdir(parents=True, exist_ok=True)
-        if file.is_file(): file.move_into(target_path)
+        p.move_into(target_path)
+        
+    else:
+        all_files: list[Path] = list(file for file in Path(p).iterdir() if ".git" not in file.parts and file.is_file())
+
+        
+
+        for file in all_files:
+            folder_name = Path(extensions.get(file.suffix.replace(".", ""), "Unknown"))
+            target_path : Path = path / folder_name
+            target_path.mkdir(parents=True, exist_ok=True)
+            file.move_into(target_path)
 
 
 
@@ -373,6 +383,6 @@ if __name__ == "__main__":
     # act_5_parent_explorer("./practice_path.py")
     # act_6_file_finder(".", ".py")
     # act_7_size_explorer(".")
-    act_8_file_organizer("my_workspace/documents/app.py", "structured")
+    act_8_file_organizer("my_workspace/documents", "structured")
 
 
