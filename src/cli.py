@@ -10,9 +10,24 @@ def register_parser() -> argparse.ArgumentParser:
 
     parse = argparse.ArgumentParser(
         prog="Njabs Pycat",
-        description="pycat is a Python command-line utility for discovering, reading, inspecting, and exporting files. It can generate structured project exports containing file paths, directory structures, and file contents for sharing with AI tools.",
-        epilog="Text shown at the bottom of help."
+        description="A command-line tool for discovering, reading, and exploring files.",
+        epilog="Text shown at the bottom of help."  
     )
+
+    # Add some arguments
+
+    parse.add_argument("-h", "--help", help="Show this help message and exit.")
+    parse.add_argument("-li", "--list", help="List all folders and files in current Directory")
+    parse.add_argument("-r", "--recursive", help="Discover files inside subdirectories")
+    parse.add_argument("-n", "--number", help="Display line numbers")
+    parse.add_argument("-p", "--project", help="Look the entire project")
+
+
+    parse.add_argument("-p", "--preview", help="Display the first N lines")
+    parse.add_argument("-i", "--info", help="Display file information")
+    parse.add_argument("-e", "--extension", help="Filter files by extension")
+    parse.add_argument("-o", "--output", help="Save the export to a file")
+
     args = parse.parse_args()
     return args
 
