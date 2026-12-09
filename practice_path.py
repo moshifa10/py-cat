@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 
 '''
 
@@ -479,10 +480,50 @@ def act_10_directory_stats(path: str):
     print(f"Smallest file {name2} with {smallest} KB")
 
 
+
+
+
+'''
+
+Activity 12: File Metadata Inspector
+Build a utility that analyses file metadata.
+
+For each file, display:
+- Name.
+- Extension.
+- Size.
+- Creation time, where supported.
+- Last modification time.
+- Last access time.
+- Whether the file is readable or writable.
+
+
+'''
     
 
-    
-    
+def act_12_metedata(path: str ) -> None:
+
+
+    p = Path(path).resolve()
+    all_files: Path = [file for file in p.rglob("*") if ".git" not in file.parts and file.is_file()]
+
+
+    print("####################")
+    print("#### layout ########")
+    print("####################")
+    for idx, file in enumerate(all_files, start=1):
+        file : Path
+
+        print(f"\n\n{idx}")
+        print(f"Name: {file.name}")
+        print(f"Extension: {file.suffix}")
+        print(f"Size: {file.stat().st_size}")
+        print(f"Creation Time: {file.stat().st_birthtime}")
+        print(f"Last modified: {file.stat().st_mtime}")
+        print(f"Last access time: {file.stat().st_atime}")
+        print(f"Readable: {os.access(file, os.R_OK)} \t\t\t\t writable {os.access(file, os.W_OK)}")
+
+
 
     
 
@@ -500,6 +541,7 @@ if __name__ == "__main__":
     # act_7_size_explorer(".")
     # act_8_file_organizer("my_workspace/documents", "structured")
     # act_9_dublicates_files("act9_example/")
-    act_10_directory_stats(".")
+    # act_10_directory_stats(".")
+    act_12_metedata(".")
 
 
