@@ -43,20 +43,16 @@ def register_parser() -> argparse.Namespace:
 
 
 def decide_execution(args: argparse.Namespace) -> dict[str, bool | list | str]:
-
     executables:  dict[str, bool | list | str]= {}
-
     all_list_args = read_list_args(args)
     all_true_args = read_all_true_args(args)
     all_integer_args = read_all_integer_args(args)
     executables.update(all_list_args)
     executables.update(all_true_args)
     executables.update(all_integer_args)
-
     if not args.paths: executables["paths"] = "."
     if args.output is not None: executables["output"] = args.output
-
-    print(executables)
+    return executables
 
 
 def read_all_integer_args(args: argparse.Namespace) -> dict[str, bool | list | str]:
@@ -76,9 +72,10 @@ def read_all_true_args(args: argparse.Namespace) -> dict[str, bool | list | str]
             else: executables[key] = value
     return executables
 
-
-
+def main() -> dict[str, bool | list | str]:
+    args : argparse.Namespace = register_parser()
+    return decide_execution(args)
 
 
 if __name__ == "__main__":
-    decide_execution(register_parser())  
+    print(main())
