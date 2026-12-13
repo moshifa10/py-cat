@@ -68,6 +68,21 @@ class Discovery:
                         all_files.extend(i for i in p.glob(f"*{j}") if not IGNORED_DIRS.intersection (i.parts) and i.suffix != ".pyc")
         return all_files
 
+    def filter_by_names(self, names: list[str], is_recurse: bool = False) -> list[Path]:
+        all_files = []
+        ps = self.check_paths()
+        for path in ps:
+            if ps[path]:
+                p = Path(path).resolve() 
+                if is_recurse:
+                    for j in names:
+                        all_files.extend(i for i in p.rglob(f"*{j}") if not IGNORED_DIRS.intersection (i.parts) and i.suffix != ".pyc")
+                else:
+                    for j in names:
+                        all_files.extend(i for i in p.glob(f"*{j}") if not IGNORED_DIRS.intersection (i.parts) and i.suffix != ".pyc")
+        return all_files
+        
+
 
     def exclude_files(self, extensions: list[str], is_recurse: bool = False) -> list[Path]:
 
@@ -136,5 +151,6 @@ if __name__ == "__main__":
     # print(discovery.inspect_recurse(True))
     # print(discovery.filter_files([".py",".html"], True))
     # print(discovery.exclude_files(".py"))
-    print(discovery.exclude_by_names("practice_path"))
+    # print(discovery.exclude_by_names(["practice_path"]))
+    print(discovery.filter_by_names(["practice_path.py"]))
 
