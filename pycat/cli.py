@@ -21,7 +21,7 @@ def register_parser() -> argparse.Namespace:
 
     # ================ List of Args ============================
     parse.add_argument("paths", nargs="*", help="One or more files or directories to explore.")
-    parse.add_argument("-e", "--extension",nargs="*" , help="Filter files by extension")
+    parse.add_argument("-e", "--extension", nargs="*" , help="Filter files by extension")
 
     # ===================== Accept Int Only ======================
     parse.add_argument("-pr", "--preview", type=int, help="Display the first N lines")

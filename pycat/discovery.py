@@ -6,6 +6,7 @@ class Discovery:
 
     def __init__(self, paths: list[str]):
         self.paths: list[str] = paths
+        self.inspected_recurse = False
         
 
     def check_paths(self) -> dict[str, bool]:
@@ -30,37 +31,62 @@ class Discovery:
             if ".git" not in path.parts and ".venv" not in path.parts
         }
 
-    def inspect(self) -> dict[str, dict[str, str]]:
+    def inspect(self) -> dict[Path, dict[Path, str]]:
         classified = self.classification()[0]
-        return {path: self.inspect_dir(path) for path in classified if classified[path] == "dir" }
+        return {Path(path).resolve(): self.inspect_dir(path) for path in classified if classified[path] == "dir" }
 
 
-    def inspect_recurse(self, is_recurse: bool) -> dict[str, Path]:
+    def inspect_recurse(self, is_recurse: bool = False) -> dict[Path, list[Path]]:
         everything: dict[str, Path] = {}
         if is_recurse:
-            inspected = self.inspect()
+            inspected: dict[Path, dict[Path, str]] = self.inspect()
             for i in inspected:
                 p = Path(i).resolve()
                 all_files = [
                     path for path in p.rglob("*")
-                    if path.is_file()
-                    and not IGNORED_DIRS.intersection(path.parts)
+                    if  not IGNORED_DIRS.intersection(path.parts)
                     and path.suffix != ".pyc"
                 ]
-                everything[i] = all_files
+                everything[p] = all_files
         else:
-            return "Can't call is recurse when there's no recursive configured"
+            return None
 
+        self.inspected_recurse = True
         return everything
+
+    def filter_files(self , extensions: list[str], is_recurse: bool = False) -> list[Path]:
+        all_files = []
+        ps = self.check_paths()
+        for path in ps:
+            if ps[path]:
+                p = Path(path).resolve() 
+                if is_recurse:
+                    for j in extensions:
+                        all_files.extend(i for i in p.rglob(f"*{j}") if not IGNORED_DIRS.intersection (i.parts) and i.suffix != ".pyc")
+                else:
+                    for j in extensions:
+                        all_files.extend(i for i in p.glob(f"*{j}") if not IGNORED_DIRS.intersection (i.parts) and i.suffix != ".pyc")
+        return all_files
+
+
+    def exclude_files(self, extensionsJJ)
+
+
+            
+
+
+
 
 
 
 if __name__ == "__main__":
+
     discovery = Discovery([".", "practice_path.py", "Njabs.txt", "D:/wtc/practicec-beam"])
 
     # print(discovery.check_paths())
     # print(discovery.classification())
     # print(discovery.inspect_dir("."))
     # print(discovery.inspect())
-    print(discovery.inspect_recurse(True))
+    # print(discovery.inspect_recurse(True))
+    print(discovery.filter_files([".py",".html"], True))
 
