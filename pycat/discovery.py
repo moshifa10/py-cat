@@ -69,7 +69,52 @@ class Discovery:
         return all_files
 
 
-    def exclude_files(self, extensionsJJ)
+    def exclude_files(self, extensions: list[str], is_recurse: bool = False) -> list[Path]:
+
+        all_files: list[Path] = []
+        ps = self.check_paths()
+        for path in ps:
+            if ps[path]:
+                p = Path(path).resolve() 
+                if is_recurse:
+                    all_files.extend(i for i in p.rglob("*") if not IGNORED_DIRS.intersection (i.parts) and i.suffix != ".pyc" and i.is_file())
+                else:
+                    all_files.extend(i for i in p.glob(f"*") if not IGNORED_DIRS.intersection (i.parts) and i.suffix != ".pyc" and i.is_file())
+        # fILTER
+        filtered = [path for path in all_files  if not path.suffix in extensions]
+        return filtered
+
+
+    def exclude_by_names(self, names: list[str], is_recurse: bool = False) -> list[Path]:
+
+        all_files: list[Path] = []
+        ps = self.check_paths()
+        for path in ps:
+            if ps[path]:
+                p = Path(path).resolve()
+                if is_recurse:
+                    all_files.extend(
+                        i
+                        for i in p.rglob("*")
+                        if not IGNORED_DIRS.intersection(i.parts)
+                        and i.suffix != ".pyc"
+                        and i.is_file()
+                    )
+                else:
+                    all_files.extend(
+                        i
+                        for i in p.glob("*")
+                        if not IGNORED_DIRS.intersection(i.parts)
+                        and i.suffix != ".pyc"
+                        and i.is_file()
+                    )
+        # fILTER
+        filtered = [
+            path
+            for path in all_files
+            if path.stem not in names and not set(path.parts).intersection(names)
+        ]
+        return filtered
 
 
             
@@ -81,12 +126,15 @@ class Discovery:
 
 if __name__ == "__main__":
 
-    discovery = Discovery([".", "practice_path.py", "Njabs.txt", "D:/wtc/practicec-beam"])
+    # discovery = Discovery([".", "practice_path.py", "Njabs.txt", "D:/wtc/practicec-beam"])
+    discovery = Discovery(["."])
 
     # print(discovery.check_paths())
     # print(discovery.classification())
     # print(discovery.inspect_dir("."))
     # print(discovery.inspect())
     # print(discovery.inspect_recurse(True))
-    print(discovery.filter_files([".py",".html"], True))
+    # print(discovery.filter_files([".py",".html"], True))
+    # print(discovery.exclude_files(".py"))
+    print(discovery.exclude_by_names("practice_path"))
 
